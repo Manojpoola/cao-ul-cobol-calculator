@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+		<script>
+		(function () {
+			var t = localStorage.getItem("lc-theme");
+			if (t === "dark" || t === "light") {
+				document.documentElement.setAttribute("data-theme", t);
+				var color = t === "dark" ? "#1a1a1a" : "#ffffff";
+				var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+				if (!meta) {
+					meta = document.createElement("meta");
+					meta.name = "theme-color";
+					document.head.appendChild(meta);
+				}
+				meta.content = color;
+			}
+		})();
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "LearningResource",
+				"name": "CAO Points Calculator",
+				"description": "The Central Applications Office (CAO) provides a centralised applications mechanism to many of the third level institutions in Ireland. Students wishing to",
+				"url": "https://bushidocodes.github.io/limerick-cobol/exercises/Prj-CAOPointsCalc/Prj-CAOcalculator.html",
+				"position": 29,
+				"isPartOf": {
+					"@type": "Collection",
+					"name": "COBOL Programming Exercises",
+					"url": "https://bushidocodes.github.io/limerick-cobol/exercises/index.html"
+				},
+				"provider": {
+					"@type": "Person",
+					"name": "Michael Coughlan",
+					"affiliation": {
+						"@type": "Organization",
+						"name": "University of Limerick CSIS"
+					}
+				},
+				"educationalLevel": "beginner",
+				"inLanguage": "en",
+				"learningResourceType": "Exercise"
+			}
+		</script>
+		<title>UL CAO points calculator and Report</title>
+		<meta
+			name="description"
+			content="The Central Applications Office (CAO) provides a centralised applications mechanism to many of the third level institutions in Ireland. Students wishing to"
+		>
+		<link
+			rel="canonical"
+			href="https://bushidocodes.github.io/limerick-cobol/exercises/Prj-CAOPointsCalc/Prj-CAOcalculator.html"
+		>
+		<link
+			rel="prev"
+			href="https://bushidocodes.github.io/limerick-cobol/exercises/Prj-MunsterSurnamesFreqRpt/Prj-MunsterSurnamesFreqRpt.html"
+		>
+		<!-- Open Graph -->
+		<meta property="og:type" content="website">
+		<meta
+			property="og:url"
+			content="https://bushidocodes.github.io/limerick-cobol/exercises/Prj-CAOPointsCalc/Prj-CAOcalculator.html"
+		>
+		<meta property="og:title" content="UL CAO points calculator and Report">
+		<meta
+			property="og:description"
+			content="The Central Applications Office (CAO) provides a centralised applications mechanism to many of the third level institutions in Ireland. Students wishing to"
+		>
+		<meta property="og:image" content="https://bushidocodes.github.io/limerick-cobol/pics/og/exercises.png">
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="UL CAO points calculator and Report">
+		<meta
+			name="twitter:description"
+			content="The Central Applications Office (CAO) provides a centralised applications mechanism to many of the third level institutions in Ireland. Students wishing to"
+		>
+		<link href="../../course/Resources/css/course.css" rel="stylesheet">
+		<link href="../../course/Resources/css/course-components.css" rel="stylesheet">
+		<script src="../../components/theme-toggle.js" defer></script>
+		<script src="../../components/page-hero.js" defer></script>
+		<script src="../../components/site-search.js" defer></script>
+		<script src="../../components/copyright-notice.js" defer></script>
+		<script src="../../components/related-content.js" defer></script>
+		<script src="../../components/exercise-progress.js" defer></script>
+		<script src="../../components/exercises-sidebar.js" type="module"></script>
+		<script src="../../components/exercises-nav.js" defer></script>
+		<script src="../../components/site-header.js" type="module"></script>
+		<script src="../../components/edit-on-github.js" defer></script>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
+		<main id="main-content">
+			<div class="page-wrapper">
+				<div class="page-content">
+					<page-hero title="UL CAO points calculator and Report"></page-hero>
+					<hr>
+
+					<dl class="exam-meta">
+						<dt>Time to complete</dt>
+						<dd>Allow 20 hours continuous</dd>
+						<dt>Test Data Files</dt>
+						<dd>
+							<p>
+								<a href="CAOAPPS.dat">CAOapps.dat</a><br>
+								(The CAO applications file)
+							</p>
+							<p>
+								LC-Results.dat<br>
+								(The Leaving Certificate results file. This file is not available for download. You will
+								have to make up your own test data file.)
+							</p>
+						</dd>
+					</dl>
+					<hr>
+
+					<section>
+						<h2>Introduction</h2>
+						<p>
+							The Central Applications Office (CAO) provides a centralised applications mechanism to many
+							of the third level institutions in Ireland.&nbsp; Students wishing to take courses in any of
+							the participating institutions indicate their course preferences in order of preference on
+							the CAO form.&nbsp; Places are offered on the basis of points calculated on the Leaving
+							Certificate results.&nbsp;&nbsp;
+						</p>
+						<p>
+							Although the Central Applications Office makes offers or places to applicants it does not
+							calculate the points.&nbsp; The points awarded for Leaving Certificate results are
+							calculated by the participating institutions.&nbsp;&nbsp; This allows these institutions to
+							build into the CAO system any special requirements which they might have.
+						</p>
+					</section>
+
+					<section>
+						<h2>The CAO and the University of Limerick (UL)</h2>
+						<p>
+							After the Leaving Certificate results become available the CAO sends a copy of the CAO
+							Applications File and the Exam Results File to the UL.&nbsp;&nbsp; The UL must then use
+							these files and internal points allocation algorithms to generate the points awarded for
+							each course application.&nbsp; The results are returned to the CAO in the form of a Course
+							Points File.&nbsp;
+						</p>
+					</section>
+
+					<section>
+						<h2>The Files</h2>
+						<p>
+							The CAO sends two files to the UL (the CAO Applications file and the Exam Results File) and
+							sends one file back to the CAO (the Course Points File)..
+						</p>
+						<h3>CAO Applications File</h3>
+						<p>
+							The CAO Applications File is a sequential file ordered on ascending CAO-Number.&nbsp; It
+							contains applicant details.&nbsp; The courses that the applicant applies for are held in a
+							10 element table.&nbsp; Note that the first two characters of the Course-Code represent the
+							institution. For instance, LM represents the University of Limerick.
+						</p>
+						<div class="center-block">
+							<table class="data-table">
+								<tr>
+									<th>Field</th>
+									<th>Type</th>
+									<th>Length</th>
+									<th>Occurrence</th>
+									<th>Value</th>
+								</tr>
+								<tr>
+									<td>CAO-Number</td>
+									<td style="text-align: center">X</td>
+									<td style="text-align: center">8</td>
+									<td style="text-align: center">1</td>
+									<td style="text-align: center">-</td>
+								</tr>
+								<tr>
+									<td>Applicant-Name</td>
+									<td style="text-align: center">X</td>
+									<td style="text-align: center">60</td>
+									<td style="text-align: center">1</td>
+									<td style="text-align: center">-</td>
+								</tr>
+								<tr>
+									<td>Applicant-Address</td>
+									<td style="text-align: center">X</td>
+									<td style="text-align: center">100</td>
+									<td style="text-align: center">1</td>
+									<td style="text-align: center">-</td>
+								</tr>
+								<tr>
+									<td>Course-Code</td>
+									<td style="text-align: center">X</td>
+									<td style="text-align: center">5</td>
+									<td style="text-align: center">10</td>
+									<td style="text-align: center">e.g LM051</td>
+								</tr>
+							</table>
+						</div>
+						<p>
+							<b>Note</b><br>
+							Elements of the Applicant-Address are separated from one another by commas. You are
+							guaranteed that the last item in the address is the county name. The county name will be
+							preceded by the letters Co. and a space. The address may be upper case, lower case or a
+							mixture.<br>
+							E.g. 13 Winchester Drive,Castletroy,Ennis,Co. Clare<br>
+							Wilderness Co. ,LittleVillage, co. Waterford
+						</p>
+
+						<h3>The Exam Results File</h3>
+						<p>
+							The Exam Results File is a sequential file ordered on ascending CAO-Number.&nbsp;&nbsp; It
+							contains the Leaving Certificate exam results for CAO applicants.&nbsp; The applicants
+							Leaving Certificate results are held in a 14 element table.&nbsp; Each element consists of
+							the Subject-Code and the Subject-Result.
+						</p>
+						<div class="center-block">
+							<table class="data-table">
+								<tr>
+									<th>Field</th>
+									<th>Type</th>
+									<th>Length</th>
+									<th>Occurrence</th>
+									<th>Value</th>
+								</tr>
+								<tr>
+									<td>CAO-Number</td>
+									<td style="text-align: center">X</td>
+									<td style="text-align: center">8</td>
+									<td style="text-align: center">1</td>
+									<td style="text-align: center">-</td>
+								</tr>
+								<tr>
+									<td>LC-Result</td>
+									<td style="text-align: center">Group</td>
+									<td style="text-align: center">Group</td>
+									<td style="text-align: center">14</td>
+									<td style="text-align: center">-</td>
+								</tr>
+								<tr>
+									<td>Subject-Code</td>
+									<td style="text-align: center">X</td>
+									<td style="text-align: center">3</td>
+									<td>&nbsp;</td>
+									<td style="text-align: center">-</td>
+								</tr>
+								<tr>
+									<td>Subject-Result</td>
+									<td style="text-align: center">X</td>
+									<td style="text-align: center">3</td>
+									<td>&nbsp;</td>
+									<td style="text-align: center">-</td>
+								</tr>
+							</table>
+						</div>
+
+						<h3>The Course Points File</h3>
+						<p>
+							The Course Points File is a sequential file ordered on ascending CAO-Number.&nbsp; It
+							contains the points awarded for each course application.
+						</p>
+						<div class="center-block">
+							<table class="data-table">
+								<tr>
+									<th>Field</th>
+									<th>Type</th>
+									<th>Length</th>
+									<th>Value</th>
+								</tr>
+								<tr>
+									<td>CAO-Number</td>
+									<td style="text-align: center">X</td>
+									<td style="text-align: center">8</td>
+									<td style="text-align: center">-</td>
+								</tr>
+								<tr>
+									<td>Course-Code</td>
+									<td style="text-align: center">X</td>
+									<td style="text-align: center">5</td>
+									<td style="text-align: center">-</td>
+								</tr>
+								<tr>
+									<td>Points</td>
+									<td style="text-align: center">N</td>
+									<td style="text-align: center">3</td>
+									<td style="text-align: center">0-999</td>
+								</tr>
+								<tr>
+									<td>Random-Number</td>
+									<td style="text-align: center">N</td>
+									<td style="text-align: center">3</td>
+									<td style="text-align: center">0-999</td>
+								</tr>
+							</table>
+						</div>
+					</section>
+
+					<section>
+						<h2>The Program</h2>
+						<p>Write a program that creates the Course Points File and generates a report showing;</p>
+						<ol>
+							<li>The number of applicants from each county.</li>
+							<li>The number of first choices for each UL course.</li>
+							<li>The number of first choices for the UL.</li>
+						</ol>
+						<p>The format of the report is left to the programmers discretion.&nbsp;</p>
+						<p>The program should apply to the 26 counties only.</p>
+					</section>
+
+					<section>
+						<h2>General Requirements</h2>
+						<p>
+							All applicants must hold a Leaving Certificate with at least a grade C3 in two higher level
+							subjects (HC3) and at least a&nbsp; D3 in four ordinary subjects (OD3).&nbsp; Applicants
+							must have at least a OD3 in Mathematics; Irish or another language; and English.&nbsp;
+							Applicants who do not satisfy these requirements must be awarded zero points.
+						</p>
+						<p>
+							The following are valid languages;<br>
+							IRS = Irish, ENG = English, FRH = French, SPH = Spanish, GER = German,<br>
+							ITA = Italian, DUT = Dutch, DAN = Danish, GRM = Greek (modern),<br>
+							POR = Portuguese, RUS = Russian
+						</p>
+					</section>
+
+					<section>
+						<h2>Special Requirements</h2>
+						<p>
+							In addition to the General Requirement outlined above applicants to some courses must
+							satisfy additional requirements.&nbsp; Applicants who do not satisfy these requirements must
+							be awarded zero points.&nbsp; The additional requirements are as follows;
+						</p>
+						<dl>
+							<dt>LM020</dt>
+							<dd>OC3 Maths</dd>
+							<dt>LM021</dt>
+							<dd>HB3 French/German/Spanish/Irish &amp; OB3 Maths</dd>
+							<dt>LM050</dt>
+							<dd>OC3 Maths</dd>
+							<dt>LM051</dt>
+							<dd>OB3/HD3 Maths</dd>
+						</dl>
+					</section>
+
+					<section>
+						<h2>Leaving Certificate Points System</h2>
+						<p>Standard points are calculated as follows;</p>
+						<div class="center-block">
+							<table class="data-table">
+								<tr>
+									<th><b>Grade&nbsp; &nbsp; Points</b></th>
+									<th><b>Grade&nbsp;&nbsp; Points</b></th>
+								</tr>
+								<tr>
+									<td>&nbsp;HA1&nbsp; =&nbsp; 100&nbsp;</td>
+									<td>&nbsp;OA1&nbsp; =&nbsp; 60&nbsp;&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;HA2&nbsp; =&nbsp; 90&nbsp;</td>
+									<td>&nbsp;OA2&nbsp; =&nbsp; 50</td>
+								</tr>
+								<tr>
+									<td>&nbsp;HB1&nbsp; =&nbsp; 85</td>
+									<td>&nbsp;OB1&nbsp; =&nbsp; 45</td>
+								</tr>
+								<tr>
+									<td>&nbsp;HB2&nbsp; =&nbsp; 80</td>
+									<td>&nbsp;OB2&nbsp; =&nbsp; 40</td>
+								</tr>
+								<tr>
+									<td>&nbsp;HB3&nbsp; =&nbsp; 75&nbsp;</td>
+									<td>&nbsp;OB3&nbsp; =&nbsp; 35</td>
+								</tr>
+								<tr>
+									<td>&nbsp;HC1&nbsp; =&nbsp; 70&nbsp;</td>
+									<td>&nbsp;OC1&nbsp; =&nbsp; 30</td>
+								</tr>
+								<tr>
+									<td>&nbsp;HC2&nbsp; =&nbsp; 65&nbsp;</td>
+									<td>&nbsp;OC2&nbsp; =&nbsp; 25</td>
+								</tr>
+								<tr>
+									<td>&nbsp;HC3&nbsp; =&nbsp; 60</td>
+									<td>&nbsp;OC3&nbsp; =&nbsp; 20</td>
+								</tr>
+								<tr>
+									<td>&nbsp;HD1&nbsp; =&nbsp; 55</td>
+									<td>&nbsp;OD1&nbsp; = 15</td>
+								</tr>
+								<tr>
+									<td>&nbsp;HD2&nbsp; =&nbsp; 50&nbsp;</td>
+									<td>&nbsp;OD2&nbsp; = 10</td>
+								</tr>
+								<tr>
+									<td>&nbsp;HD3 &nbsp;=&nbsp; 45&nbsp;</td>
+									<td>&nbsp;OD3&nbsp; =&nbsp; 5</td>
+								</tr>
+							</table>
+						</div>
+					</section>
+
+					<section>
+						<h2>Bonus Points</h2>
+						<p>Candidates may be awarded the following bonus points for all courses;</p>
+						<p>Maths HA1=40, HA2=35, HB1=30, HB2=25, HB3=20, HC1=15, HC2=10, HC3=5</p>
+					</section>
+
+					<section>
+						<h2>Processing</h2>
+						<p>
+							The overall points awarded to a candidate for a course is based on the candidate's six best
+							Leaving Certificate subject points scores taking the bonus points into account.&nbsp;
+						</p>
+						<p>
+							To discriminate as fairly as possible between students who have the same score, the CAO
+							requires that a random number be produced in addition to the points score.&nbsp; The random
+							number can be produced using the COBOL Intrinsic Function RANDOM.
+						</p>
+						<p>
+							The code for processing the General and Special Requirements as well as the code for
+							calculating the Bonus points must be written as contained sub-programs.&nbsp; The code for
+							calculating the General points must be written as a separately complied sub-program.
+						</p>
+						<p>The COBOL Report Writer must be used to produce the report.</p>
+					</section>
+
+					<section>
+						<h2>Notes</h2>
+						<p>
+							The list of Leaving Certificate Subject Codes is supplied in the form of a copy file called
+							<a href="caosubj.cpy">caosubj.cpy</a>. Use the <code class="language-cobol">COPY</code> verb
+							to import the codes into your program.
+						</p>
+						<p>The list of UL courses and their Course Codes is given in the table below.</p>
+						<div class="center-block">
+							<table class="data-table">
+								<caption>
+									UL Courses and Course Codes
+								</caption>
+								<thead>
+									<tr>
+										<th scope="col">Course Code</th>
+										<th scope="col">Course Name</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td style="text-align: center">LM020</td>
+										<td>B.A. Law and Accounting</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM043</td>
+										<td>B.A. Insurance and European Studies</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM063</td>
+										<td>B.Tech. Production Management</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM051</td>
+										<td>B.Sc Computer Systems</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM059</td>
+										<td>B.Sc. Computer Systems with French</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM060</td>
+										<td>B.Sc Mathematical Sciences and Computing</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM069</td>
+										<td>B.Eng.Computer Engineering</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM070</td>
+										<td>B.Eng.Electronic Engineering</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM080</td>
+										<td>B.Tech.Electronic Systems</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM083</td>
+										<td>B.Tech.Information Technology and Telecommunications</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM062</td>
+										<td>B.Sc. Biomedical &amp; Advanced Materials</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM067</td>
+										<td>B.Tech. Wood Science and Technology</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM071</td>
+										<td>B.Eng. Biomedical Engineering</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM072</td>
+										<td>B.Des. Industrial Design (Jointly with NCAD)</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM073</td>
+										<td>B.Eng. Mechanical Engineering</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM074</td>
+										<td>B.Eng. Computer Integrated Design</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM077</td>
+										<td>B.Eng. Aeronautical Engineering</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM078</td>
+										<td>B.Eng. Mechanical Engineering with a Language (German)</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM079</td>
+										<td>B.Eng.Manufacturing Engineering</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM081</td>
+										<td>B.Tech.Manufacturing Technology</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM050</td>
+										<td>B.B.S. Business Studies</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM052</td>
+										<td>B.B.S. Business Studies with French</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM053</td>
+										<td>B.B.S. Business Studies with German</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM054</td>
+										<td>B.B.S. Business Studies with Spanish</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM055</td>
+										<td>B.B.S. Business Studies with Japanese</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM090</td>
+										<td>B.Sc. Physical Education</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM092</td>
+										<td>B.Sc.(Education)</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM094</td>
+										<td>B.Tech.(Education)- Materials and Construction</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM095</td>
+										<td>B.Tech. (Education) – Materials and Engineering</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM096</td>
+										<td>B.Sc. (Education) Physics &amp; Chemistry</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM021</td>
+										<td>B.A. Languages with Computing</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM030</td>
+										<td>B.A. Irish Traditional Music and Dance</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM040</td>
+										<td>B.A. European Studies</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM041</td>
+										<td>B.A. Public Administration</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM042</td>
+										<td>LL.B. Law and European Studies</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM044</td>
+										<td>B.A. Applied Languages</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM045</td>
+										<td>B.A. Language and Cultural Studies</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM046</td>
+										<td>B.A. History</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM047</td>
+										<td>B.A. Arts (Offered at Mary Immaculate College)</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM048</td>
+										<td>B.A. Irish Studies</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM061</td>
+										<td>B.Sc. Industrial Chemistry</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM064</td>
+										<td>B.Sc. Industrial Biochemistry</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM065</td>
+										<td>B.Sc. Applied Physics</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM066</td>
+										<td>B.Sc. Environmental Science</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM068</td>
+										<td>B.Sc. Food Technology</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM089</td>
+										<td>B.Sc. Sports and Exercise Science</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM093</td>
+										<td>B.Sc. Equine Science</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM150</td>
+										<td>B.Sc. Nursing (General)</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM152</td>
+										<td>B.Sc. Nursing (Mental Health)</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM154</td>
+										<td>B.Sc. Nursing (Intellectual Disability)</td>
+									</tr>
+									<tr>
+										<td style="text-align: center">LM180</td>
+										<td>Certificate/Diploma Equine Science</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</section>
+
+					<div class="page-footer">
+						<related-content
+							lectures="../../course/SequentialFiles1.html|Sequential Files 1, ../../course/SequentialFiles2.html|Sequential Files 2, ../../course/SequentialFiles3.html|Sequential Files 3, ../../course/Tables1.html|Tables 1"
+							examples="../../examples/SeqWrite/SEQWRITE.html|Writing to a Sequential File, ../../examples/SeqRead/SEQREAD.html|Reading a Sequential File, ../../examples/SeqRead/SEQREADno88.html|Reading a Sequential File (no 88), ../../examples/SeqIns/SEQINSERT.html|Inserting Records in a Sequential File"
+							exercises="../SeqWrite.html|Writing Records, ../SeqRead.html|Reading Sequential Files, ../SeqReadIf.html|Counting Records, ../SeqInsert.html|Inserting Records"
+						></related-content>
+						<hr>
+						<exercises-nav></exercises-nav>
+						<copyright-notice type="project"></copyright-notice>
+						<edit-on-github></edit-on-github>
+						<p class="center-block"><a href="../index.html">&larr; Back to COBOL Exercises</a></p>
+					</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>
