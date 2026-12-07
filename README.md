@@ -170,3 +170,6 @@ This repository is an independent educational project. It is not
 affiliated with, endorsed by, or an official product of the Central
 Applications Office or the University of Limerick. Always refer to
 official sources for current admissions rules and decisions.
+## Project Output
+
+![CAO Calculator Output](output.jpeg)
