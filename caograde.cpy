@@ -1,0 +1,28 @@
+       01 GRADE-TABLE.
+          02 GRADE-VALUES.
+             03 FILLER PIC X(6) VALUE "HA1100".
+             03 FILLER PIC X(6) VALUE "HA2090".
+             03 FILLER PIC X(6) VALUE "HB1085".
+             03 FILLER PIC X(6) VALUE "HB2080".
+             03 FILLER PIC X(6) VALUE "HB3075".
+             03 FILLER PIC X(6) VALUE "HC1070".
+             03 FILLER PIC X(6) VALUE "HC2065".
+             03 FILLER PIC X(6) VALUE "HC3060".
+             03 FILLER PIC X(6) VALUE "HD1055".
+             03 FILLER PIC X(6) VALUE "HD2050".
+             03 FILLER PIC X(6) VALUE "HD3045".
+             03 FILLER PIC X(6) VALUE "OA1060".
+             03 FILLER PIC X(6) VALUE "OA2050".
+             03 FILLER PIC X(6) VALUE "OB1045".
+             03 FILLER PIC X(6) VALUE "OB2040".
+             03 FILLER PIC X(6) VALUE "OB3035".
+             03 FILLER PIC X(6) VALUE "OC1030".
+             03 FILLER PIC X(6) VALUE "OC2025".
+             03 FILLER PIC X(6) VALUE "OC3020".
+             03 FILLER PIC X(6) VALUE "OD1015".
+             03 FILLER PIC X(6) VALUE "OD2010".
+             03 FILLER PIC X(6) VALUE "OD3005".
+          02 FILLER REDEFINES GRADE-VALUES.
+             03 GRADE-ENTRY OCCURS 22 TIMES INDEXED BY GRADE-IDX.
+                04 GT-GRADE   PIC X(3).
+                04 GT-POINTS  PIC 999.
